@@ -77,10 +77,38 @@ try {
     $stmt->bindParam(':score', $score, PDO::PARAM_INT);
     
     if ($stmt->execute()) {
+        // Create a notification for the exercise completion
+        $exerciseQuery = "SELECT title, total_points FROM exercises WHERE id = :exercise_id";
+        $exerciseStmt = $db->prepare($exerciseQuery);
+        $exerciseStmt->bindParam(':exercise_id', $exercise_id, PDO::PARAM_INT);
+        $exerciseStmt->execute();
+        $exercise = $exerciseStmt->fetch(PDO::FETCH_ASSOC);
+        
+        $exerciseTitle = $exercise ? $exercise['title'] : 'Exercise';
+        $totalPoints = $exercise ? intval($exercise['total_points']) : 10; // Use actual total points
+        $percentage = round(($score / $totalPoints) * 100);
+        $passed = $percentage >= 60;
+        
+        $notificationTitle = "Exercise Completed: " . $exerciseTitle;
+        $notificationMessage = $passed 
+            ? "Congratulations! You scored {$score}/{$totalPoints} points ({$percentage}%) and passed the exercise!"
+            : "You scored {$score}/{$totalPoints} points ({$percentage}%). Keep practicing to improve!";
+            
+        // Insert notification
+        $notifQuery = "INSERT INTO notifications (user_id, type, title, message, related_id, is_read) 
+                       VALUES (:user_id, 'exercise_result', :title, :message, :exercise_id, 0)";
+        $notifStmt = $db->prepare($notifQuery);
+        $notifStmt->bindParam(':user_id', $user_id, PDO::PARAM_INT);
+        $notifStmt->bindParam(':title', $notificationTitle, PDO::PARAM_STR);
+        $notifStmt->bindParam(':message', $notificationMessage, PDO::PARAM_STR);
+        $notifStmt->bindParam(':exercise_id', $exercise_id, PDO::PARAM_INT);
+        $notifStmt->execute();
+        
         echo json_encode([
             'success' => true,
             'message' => 'Exercise submitted successfully',
-            'score' => $score
+            'score' => $score,
+            'notification_created' => true
         ]);
     } else {
         http_response_code(500);

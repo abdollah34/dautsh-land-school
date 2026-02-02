@@ -381,16 +381,9 @@ window.submitExercise = async function() {
         const data = await response.json();
         if (data.success) {
             showResults(score);
-            // Trigger notification if notification system is available
+            // Refresh notifications to show the new exercise completion
             if (window.notificationSystem) {
-                const percentage = Math.round((score / currentExercise.total_points) * 100);
-                const passed = percentage >= currentExercise.passing_score;
-                window.notificationSystem.addExerciseResultNotification(
-                    currentExercise.title,
-                    score,
-                    currentExercise.total_points,
-                    passed
-                );
+                await window.notificationSystem.refreshNotifications();
             }
         } else {
             alert(data.message || 'Failed to submit exercise');

@@ -337,8 +337,21 @@ function attachTabHandlers() {
             // Add active class to clicked tab and corresponding content
             btn.classList.add('active');
             card.querySelector(`#${tabId}`).classList.add('active');
+            
+            // Save active tab to localStorage and URL hash
+            const courseId = tabId.split('-')[1]; // Extract course ID
+            const tabType = tabId.split('-')[0]; // Extract tab type (live or exercises)
+            localStorage.setItem(`course-${courseId}-active-tab`, tabType);
+            
+            // Update URL hash without causing page refresh
+            if (history.replaceState) {
+                history.replaceState(null, null, `#${tabType}-${courseId}`);
+            }
         });
     });
+    
+    // Restore active tabs from localStorage and URL hash on load
+    restoreActiveTabs();
 }
 
 // Watch recording
@@ -375,6 +388,57 @@ window.viewExercise = function(exerciseId) {
     // TODO: Implement submission viewer
 };
 
+// Restore active tabs from localStorage and URL hash
+function restoreActiveTabs() {
+    // Check URL hash first (takes priority)
+    let targetTab = null;
+    if (window.location.hash) {
+        const hash = window.location.hash.substring(1); // Remove #
+        if (hash.includes('-')) {
+            const [tabType, courseId] = hash.split('-');
+            if (['live', 'exercises'].includes(tabType) && courseId) {
+                targetTab = { courseId, tabType };
+            }
+        }
+    }
+    
+    // Restore each course's tab state
+    document.querySelectorAll('.course-card').forEach(card => {
+        const liveTab = card.querySelector('[data-tab^="live-"]');
+        if (!liveTab) return;
+        
+        const tabId = liveTab.getAttribute('data-tab');
+        const courseId = tabId.split('-')[1];
+        
+        let activeTabType = 'live'; // Default to live classes
+        
+        // Check if this is the target from URL hash
+        if (targetTab && targetTab.courseId === courseId) {
+            activeTabType = targetTab.tabType;
+        } else {
+            // Otherwise check localStorage
+            const savedTab = localStorage.getItem(`course-${courseId}-active-tab`);
+            if (savedTab && ['live', 'exercises'].includes(savedTab)) {
+                activeTabType = savedTab;
+            }
+        }
+        
+        // Apply the active tab
+        const targetTabBtn = card.querySelector(`[data-tab="${activeTabType}-${courseId}"]`);
+        const targetContent = card.querySelector(`#${activeTabType}-${courseId}`);
+        
+        if (targetTabBtn && targetContent) {
+            // Remove active from all tabs in this card
+            card.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            card.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            // Set the correct tab as active
+            targetTabBtn.classList.add('active');
+            targetContent.classList.add('active');
+        }
+    });
+}
+
 // Format date
 function formatDate(dateString) {
     const date = new Date(dateString);
@@ -383,9 +447,11 @@ function formatDate(dateString) {
         day: 'numeric', 
         year: 'numeric',
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
+        timeZone: 'Europe/Berlin', // GMT+1
+        hour12: false // 24-hour format
     };
-    return date.toLocaleDateString('en-US', options);
+    return date.toLocaleDateString('en-GB', options);
 }
 
 // Show error
@@ -405,3 +471,8 @@ function showError(message) {
 
 // Initialize
 loadCourses();
+
+// Handle hash changes for browser navigation
+window.addEventListener('hashchange', () => {
+    restoreActiveTabs();
+});

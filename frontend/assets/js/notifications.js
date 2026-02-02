@@ -287,28 +287,35 @@ class NotificationSystem {
     }
 
     showOfflineNotifications() {
-        // Show some sample notifications when offline for demo
+        // Show a simple offline message
         this.notifications = [
             {
                 id: 1,
-                type: 'exercise_result',
-                title: 'Exercise Completed: Basic Greetings',
-                message: 'Congratulations! You scored 8/10 points (80%) and passed the exercise!',
-                time_ago: '2 hours ago',
-                is_read: false
-            },
-            {
-                id: 2,
-                type: 'class_reminder',
-                title: 'Live Class Tomorrow: Grammar Basics',
-                message: 'Don\'t forget your German class tomorrow at 15:00. Topic: German Articles',
-                time_ago: '1 day ago',
+                type: 'system',
+                title: 'Offline Mode',
+                message: 'You are currently offline. Notifications will update when you reconnect.',
+                time_ago: 'now',
                 is_read: false
             }
         ];
         
-        this.updateNotificationBadge(2);
+        this.updateNotificationBadge(1);
         this.renderNotifications();
+    }
+
+    // Public method to manually refresh notifications (called after exercise completion)
+    async refreshNotifications() {
+        console.log('Manually refreshing notifications...');
+        await this.loadNotifications();
+        
+        // Show brief visual feedback
+        const badge = document.querySelector('.notification-btn .badge');
+        if (badge) {
+            badge.style.animation = 'pulse 0.5s ease-in-out';
+            setTimeout(() => {
+                badge.style.animation = '';
+            }, 500);
+        }
     }
 
     // Public method to add a new notification (for when exercise is completed)

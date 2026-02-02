@@ -81,9 +81,11 @@ try {
                 is_read,
                 created_at,
                 CASE 
-                    WHEN created_at >= DATE_SUB(NOW(), INTERVAL 1 HOUR) THEN 'just now'
-                    WHEN created_at >= DATE_SUB(NOW(), INTERVAL 1 DAY) THEN CONCAT(TIMESTAMPDIFF(HOUR, created_at, NOW()), ' hours ago')
-                    ELSE CONCAT(TIMESTAMPDIFF(DAY, created_at, NOW()), ' days ago')
+                    WHEN created_at >= DATE_SUB(NOW(), INTERVAL 5 MINUTE) THEN 'just now'
+                    WHEN created_at >= DATE_SUB(NOW(), INTERVAL 1 HOUR) THEN CONCAT(TIMESTAMPDIFF(MINUTE, created_at, NOW()), ' min ago')
+                    WHEN created_at >= DATE_SUB(NOW(), INTERVAL 1 DAY) THEN CONCAT(TIMESTAMPDIFF(HOUR, created_at, NOW()), 'h ago')
+                    WHEN created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY) THEN CONCAT(TIMESTAMPDIFF(DAY, created_at, NOW()), 'd ago')
+                    ELSE DATE_FORMAT(created_at, '%b %d')
                 END as time_ago
               FROM notifications 
               WHERE user_id = ? 

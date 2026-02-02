@@ -241,10 +241,11 @@ function renderClassItem(cls, dayDate) {
         canJoin = true;
     }
     
-    const time = classDate.toLocaleTimeString('en-US', { 
+    const time = classDate.toLocaleTimeString('en-GB', { 
         hour: '2-digit', 
         minute: '2-digit',
-        hour12: true 
+        timeZone: 'Europe/Berlin', // GMT+1
+        hour12: false // Use 24-hour format
     });
     
     return `
@@ -337,7 +338,9 @@ function updateStats(weekDates, courses) {
             month: 'short', 
             day: 'numeric',
             hour: '2-digit',
-            minute: '2-digit'
+            minute: '2-digit',
+            timeZone: 'Europe/Berlin', // GMT+1
+            hour12: false // 24-hour format
         };
         document.getElementById('nextClassInfo').textContent = 
             `${nextClass.title} - ${nextDate.toLocaleDateString('en-US', options)}`;
