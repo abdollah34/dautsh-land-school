@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise - Dautsh Land School</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/exercise.css">
+    <link rel="stylesheet" href="../assets/css/notifications.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>Dautsh Land</h2>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="../dashboard/index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="../courses/my-courses.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>My Courses</span>
+                </a>
+                <a href="../courses/browse.html" class="nav-item">
+                    <i class="fas fa-search"></i>
+                    <span>Browse Courses</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Progress</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-certificate"></i>
+                    <span>Certificates</span>
+                </a>
+                <a href="../schedule/index.html" class="nav-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Schedule</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="../settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="exerciseTitle">Exercise</h1>
+                </div>
+                <div class="header-right">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">0</span>
+                    </button>
+                    <div class="user-profile">
+                        <img id="profileAvatar" src="https://ui-avatars.com/api/?name=Student&background=FF6B35&color=fff" alt="User">
+                        <div class="user-info">
+                            <span class="user-name" id="profileName">Loading...</span>
+                            <span class="user-role" id="profileRole">Student</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+        <!-- Exercise Content -->
+        <div class="exercise-container">
+            <!-- Exercise Header -->
+            <div class="exercise-header">
+                <div class="exercise-info">
+                    <h2 id="exerciseTitleMain">Loading...</h2>
+                    <p id="exerciseDescription">Please wait...</p>
+                </div>
+                <div class="exercise-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-clock"></i>
+                        <span id="timeRemaining">--:--</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-star"></i>
+                        <span id="totalPoints">-- Points</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">
+                <span id="progressText">Question 0 of 0</span>
+            </div>
+
+            <!-- Questions Container -->
+            <div class="questions-container" id="questionsContainer">
+                <!-- Questions will be loaded here -->
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="exercise-navigation">
+                <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn btn-success" id="submitBtn" onclick="submitExercise()" style="display: none;">
+                    <i class="fas fa-check"></i> Submit Exercise
+                </button>
+            </div>
+        </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/exercise.js"></script>
+    <script src="../assets/js/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Dautsh Land School</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dautsh Land">
+    <meta name="msapplication-TileColor" content="#4f46e5">
+    <meta name="msapplication-tap-highlight" content="no">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- iOS Icons -->
+    <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="assets/icons/icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/icons/icon-192x192.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/settings.css">
+    <link rel="stylesheet" href="assets/css/notifications.css">
+    <link rel="stylesheet" href="assets/css/course-search.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>Dautsh Land</h2>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard/index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="courses/my-courses.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>My Courses</span>
+                </a>
+                <a href="courses/browse.html" class="nav-item">
+                    <i class="fas fa-search"></i>
+                    <span>Browse Courses</span>
+                </a>
+                <a href="progress.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Progress</span>
+                </a>
+                <a href="schedule/index.html" class="nav-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Schedule</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item active">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Settings</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search courses...">
+                    </div>
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">0</span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Student&background=FF6B35&color=fff" alt="User">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Loading...</span>
+                            <span class="user-role">Student</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Settings Content -->
+            <div class="settings-container">
+                <!-- Settings Navigation -->
+                <div class="settings-nav">
+                    <h3>Account Settings</h3>
+                    <div class="settings-nav-items">
+                        <button class="settings-nav-item active" data-tab="profile">
+                            <i class="fas fa-user"></i>
+                            Profile Information
+                        </button>
+                        <button class="settings-nav-item" data-tab="account">
+                            <i class="fas fa-lock"></i>
+                            Account & Security
+                        </button>
+                        <button class="settings-nav-item" data-tab="notifications">
+                            <i class="fas fa-bell"></i>
+                            Notifications
+                        </button>
+                        <button class="settings-nav-item" data-tab="learning">
+                            <i class="fas fa-graduation-cap"></i>
+                            Learning Preferences
+                        </button>
+                        <button class="settings-nav-item" data-tab="privacy">
+                            <i class="fas fa-shield-alt"></i>
+                            Privacy & Data
+                        </button>
+                        <button class="settings-nav-item" data-tab="billing">
+                            <i class="fas fa-credit-card"></i>
+                            Billing & Subscription
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Settings Content -->
+                <div class="settings-content">
+                    <!-- Profile Tab -->
+                    <div class="settings-tab active" id="profile-tab">
+                        <div class="settings-section">
+                            <h2>Profile Information</h2>
+                            <p>Manage your personal information and profile details.</p>
+                            
+                            <form class="settings-form" id="profileForm">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="firstName">First Name</label>
+                                        <input type="text" id="firstName" name="firstName" placeholder="Enter your first name">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="lastName">Last Name</label>
+                                        <input type="text" id="lastName" name="lastName" placeholder="Enter your last name">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" name="email" placeholder="your.email@example.com">
+                                    <small>This email is used for login and course notifications</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="location">Location</label>
+                                    <select id="location" name="location">
+                                        <option value="">Select your location</option>
+                                        <option value="us">United States</option>
+                                        <option value="de">Germany</option>
+                                        <option value="uk">United Kingdom</option>
+                                        <option value="ca">Canada</option>
+                                        <option value="au">Australia</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="bio">Bio</label>
+                                    <textarea id="bio" name="bio" placeholder="Tell us about yourself and your German learning goals..." rows="4"></textarea>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="button" class="btn-secondary">Cancel</button>
+                                    <button type="submit" class="btn-primary">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <div class="settings-section">
+                            <h3>Profile Picture</h3>
+                            <div class="profile-picture-section">
+                                <div class="current-avatar">
+                                    <img id="profilePicture" src="https://ui-avatars.com/api/?name=Student&background=FF6B35&color=fff" alt="Profile Picture">
+                                </div>
+                                <div class="avatar-actions">
+                                    <button class="btn-secondary">
+                                        <i class="fas fa-upload"></i>
+                                        Upload New Picture
+                                    </button>
+                                    <button class="btn-outline">
+                                        <i class="fas fa-user"></i>
+                                        Generate Avatar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Account & Security Tab -->
+                    <div class="settings-tab" id="account-tab">
+                        <div class="settings-section">
+                            <h2>Account & Security</h2>
+                            <p>Manage your password and security settings.</p>
+                            
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Password</h4>
+                                    <p>Last changed 3 months ago</p>
+                                </div>
+                                <button class="btn-outline">Change Password</button>
+                            </div>
+                            
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Two-Factor Authentication</h4>
+                                    <p>Add an extra layer of security to your account</p>
+                                </div>
+                                <button class="btn-primary">Enable 2FA</button>
+                            </div>
+                            
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Login Sessions</h4>
+                                    <p>Manage active login sessions</p>
+                                </div>
+                                <button class="btn-secondary">View Sessions</button>
+                            </div>
+                            
+                            <div class="security-item danger">
+                                <div class="security-info">
+                                    <h4>Delete Account</h4>
+                                    <p>Permanently delete your account and all data</p>
+                                </div>
+                                <button class="btn-danger">Delete Account</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Notifications Tab -->
+                    <div class="settings-tab" id="notifications-tab">
+                        <div class="settings-section">
+                            <h2>Notification Preferences</h2>
+                            <p>Choose what notifications you want to receive.</p>
+                            
+                            <div class="notification-group">
+                                <h4>Course Notifications</h4>
+                                <div class="notification-setting">
+                                    <div class="setting-info">
+                                        <span>New lesson available</span>
+                                        <small>Get notified when new lessons are published</small>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="notification-setting">
+                                    <div class="setting-info">
+                                        <span>Exercise results</span>
+                                        <small>Receive notifications about exercise completions and scores</small>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="notification-setting">
+                                    <div class="setting-info">
+                                        <span>Live class reminders</span>
+                                        <small>Get reminded about upcoming live classes</small>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="notification-group">
+                                <h4>Communication</h4>
+                                <div class="notification-setting">
+                                    <div class="setting-info">
+                                        <span>Email notifications</span>
+                                        <small>Receive important updates via email</small>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="notification-setting">
+                                    <div class="setting-info">
+                                        <span>SMS notifications</span>
+                                        <small>Get text messages for urgent updates</small>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Learning Preferences Tab -->
+                    <div class="settings-tab" id="learning-tab">
+                        <div class="settings-section">
+                            <h2>Learning Preferences</h2>
+                            <p>Customize your learning experience.</p>
+                            
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label for="learningGoal">Learning Goal</label>
+                                    <select id="learningGoal" name="learningGoal">
+                                        <option value="travel">Travel to Germany</option>
+                                        <option value="business">Business Communication</option>
+                                        <option value="academic">Academic Studies</option>
+                                        <option value="personal">Personal Interest</option>
+                                        <option value="relocation">Moving to Germany</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="studyTime">Preferred Study Time</label>
+                                    <select id="studyTime" name="studyTime">
+                                        <option value="morning">Morning (6AM - 12PM)</option>
+                                        <option value="afternoon">Afternoon (12PM - 6PM)</option>
+                                        <option value="evening">Evening (6PM - 10PM)</option>
+                                        <option value="night">Night (10PM - 12AM)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="sessionLength">Preferred Session Length</label>
+                                    <select id="sessionLength" name="sessionLength">
+                                        <option value="15">15 minutes</option>
+                                        <option value="30">30 minutes</option>
+                                        <option value="45">45 minutes</option>
+                                        <option value="60">1 hour</option>
+                                        <option value="90">1.5 hours</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="difficulty">Current Level</label>
+                                    <select id="difficulty" name="difficulty">
+                                        <option value="A1">A1 - Beginner</option>
+                                        <option value="A2">A2 - Elementary</option>
+                                        <option value="B1">B1 - Intermediate</option>
+                                        <option value="B2">B2 - Upper Intermediate</option>
+                                        <option value="C1">C1 - Advanced</option>
+                                        <option value="C2">C2 - Proficiency</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-primary">Save Preferences</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Privacy Tab -->
+                    <div class="settings-tab" id="privacy-tab">
+                        <div class="settings-section">
+                            <h2>Privacy & Data</h2>
+                            <p>Control your privacy and data settings.</p>
+                            
+                            <div class="privacy-setting">
+                                <div class="setting-info">
+                                    <h4>Profile Visibility</h4>
+                                    <p>Control who can see your learning progress</p>
+                                </div>
+                                <select class="privacy-select">
+                                    <option value="public">Public</option>
+                                    <option value="friends">Friends Only</option>
+                                    <option value="private">Private</option>
+                                </select>
+                            </div>
+                            
+                            <div class="privacy-setting">
+                                <div class="setting-info">
+                                    <h4>Data Collection</h4>
+                                    <p>Allow us to collect learning data to improve your experience</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="privacy-setting">
+                                <div class="setting-info">
+                                    <h4>Marketing Communications</h4>
+                                    <p>Receive promotional emails about new courses and features</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="data-actions">
+                                <button class="btn-secondary">
+                                    <i class="fas fa-download"></i>
+                                    Download My Data
+                                </button>
+                                <button class="btn-outline">
+                                    <i class="fas fa-trash"></i>
+                                    Delete My Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Billing Tab -->
+                    <div class="settings-tab" id="billing-tab">
+                        <div class="settings-section">
+                            <h2>Billing & Subscription</h2>
+                            <p>Manage your subscription and payment methods.</p>
+                            
+                            <div class="subscription-card">
+                                <div class="plan-info">
+                                    <h3>Premium Plan</h3>
+                                    <p class="plan-price">$29.99/month</p>
+                                    <p class="plan-status">Active until March 2, 2026</p>
+                                </div>
+                                <div class="plan-actions">
+                                    <button class="btn-outline">Change Plan</button>
+                                    <button class="btn-secondary">Cancel Subscription</button>
+                                </div>
+                            </div>
+                            
+                            <div class="payment-methods">
+                                <h4>Payment Methods</h4>
+                                <div class="payment-card">
+                                    <div class="card-info">
+                                        <i class="fab fa-cc-visa"></i>
+                                        <span>**** **** **** 1234</span>
+                                        <span class="card-expiry">Expires 12/27</span>
+                                    </div>
+                                    <div class="card-actions">
+                                        <button class="btn-outline">Edit</button>
+                                        <button class="btn-danger">Remove</button>
+                                    </div>
+                                </div>
+                                <button class="btn-primary add-payment">
+                                    <i class="fas fa-plus"></i>
+                                    Add Payment Method
+                                </button>
+                            </div>
+                            
+                            <div class="billing-history">
+                                <h4>Billing History</h4>
+                                <div class="invoice-list">
+                                    <div class="invoice-item">
+                                        <div class="invoice-info">
+                                            <span class="invoice-date">February 2, 2026</span>
+                                            <span class="invoice-amount">$29.99</span>
+                                        </div>
+                                        <button class="btn-outline">Download</button>
+                                    </div>
+                                    <div class="invoice-item">
+                                        <div class="invoice-info">
+                                            <span class="invoice-date">January 2, 2026</span>
+                                            <span class="invoice-amount">$29.99</span>
+                                        </div>
+                                        <button class="btn-outline">Download</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="assets/js/settings.js"></script>
+    <script src="assets/js/notifications.js"></script>
+    <script src="assets/js/course-search.js"></script>
+    <script src="assets/js/pwa.js"></script>
+</body>
+</html>

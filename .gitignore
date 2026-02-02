@@ -1,0 +1,32 @@
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Uploaded files
+uploads/
+temp/
+
+# Database backups
+*.sql.backup
+backups/

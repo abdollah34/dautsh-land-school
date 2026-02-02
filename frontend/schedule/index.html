@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Schedule - Dautsh Land School</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/schedule.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>Dautsh Land</h2>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="../dashboard/index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="../courses/my-courses.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>My Courses</span>
+                </a>
+                <a href="../courses/browse.html" class="nav-item">
+                    <i class="fas fa-search"></i>
+                    <span>Browse Courses</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Progress</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-certificate"></i>
+                    <span>Certificates</span>
+                </a>
+                <a href="index.html" class="nav-item active">
+                    <i class="fas fa-calendar"></i>
+                    <span>Schedule</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Class Schedule</h1>
+                </div>
+                <div class="header-right">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Student&background=FF6B35&color=fff" alt="User">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Loading...</span>
+                            <span class="user-role">Student</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Week Navigation -->
+            <div class="week-navigation-bar">
+                <button class="nav-btn" id="prevWeek">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <span class="current-week" id="currentWeek">Loading...</span>
+                <button class="nav-btn" id="nextWeek">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Schedule Info Banner -->
+            <section class="schedule-info">
+                <div class="info-card">
+                    <i class="fas fa-calendar-week"></i>
+                    <div>
+                        <h3>4 Days Per Week</h3>
+                        <p>Live classes every Monday, Tuesday, Thursday, Friday</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h3>Next Class</h3>
+                        <p id="nextClassInfo">Loading...</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-video"></i>
+                    <div>
+                        <h3>This Week</h3>
+                        <p id="weekClassCount">Loading...</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Weekly Schedule -->
+            <section class="weekly-schedule">
+                <div class="schedule-grid" id="scheduleGrid">
+                    <!-- Schedule will be loaded dynamically -->
+                    <div class="loading-state">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading schedule...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Join Class Modal -->
+    <div class="modal" id="joinModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join Live Class</h2>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="class-details">
+                    <h3 id="modalClassName">Class Name</h3>
+                    <p class="course-badge" id="modalCourseName">Course Name</p>
+                    <div class="class-info-grid">
+                        <div class="info-item">
+                            <i class="fas fa-calendar"></i>
+                            <span id="modalClassDate">Date</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="modalClassTime">Time</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-hourglass-half"></i>
+                            <span id="modalClassDuration">Duration</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelJoin">Cancel</button>
+                <a href="#" class="btn btn-primary" id="confirmJoin" target="_blank">
+                    <i class="fas fa-video"></i> Join Now
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../assets/js/schedule.js"></script>
+</body>
+</html>

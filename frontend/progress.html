@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Progress - Dautsh Land School</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dautsh Land">
+    <meta name="msapplication-TileColor" content="#4f46e5">
+    <meta name="msapplication-tap-highlight" content="no">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- iOS Icons -->
+    <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="assets/icons/icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/icons/icon-192x192.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/progress.css">
+    <link rel="stylesheet" href="assets/css/notifications.css">
+    <link rel="stylesheet" href="assets/css/course-search.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>Dautsh Land</h2>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard/index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="courses/my-courses.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>My Courses</span>
+                </a>
+                <a href="courses/browse.html" class="nav-item">
+                    <i class="fas fa-search"></i>
+                    <span>Browse Courses</span>
+                </a>
+                <a href="progress.html" class="nav-item active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Progress</span>
+                </a>
+                <a href="schedule/index.html" class="nav-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Schedule</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Progress</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search courses...">
+                    </div>
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">0</span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Student&background=FF6B35&color=fff" alt="User">
+                        <span class="user-name" id="headerUserName">Student</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="progress-container">
+                <!-- Overall Progress Overview -->
+                <section class="progress-overview">
+                    <div class="overview-grid">
+                        <div class="overview-card main-progress">
+                            <div class="card-header">
+                                <h3>Overall Progress</h3>
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="progress-circle">
+                                <div class="circle-wrapper">
+                                    <div class="progress-ring">
+                                        <svg width="120" height="120">
+                                            <circle class="progress-ring-bg" cx="60" cy="60" r="50"></circle>
+                                            <circle class="progress-ring-fill" cx="60" cy="60" r="50" 
+                                                    stroke-dasharray="314.16" stroke-dashoffset="314.16" id="progressRing"></circle>
+                                        </svg>
+                                        <div class="progress-text">
+                                            <span class="progress-percentage" id="overallProgress">0%</span>
+                                            <span class="progress-label">Complete</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="progress-stats">
+                                <div class="stat">
+                                    <span class="stat-value" id="totalLessons">0</span>
+                                    <span class="stat-label">Lessons</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value" id="totalExercises">0</span>
+                                    <span class="stat-label">Exercises</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value" id="studyHours">0h</span>
+                                    <span class="stat-label">Study Time</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overview-card">
+                            <div class="card-header">
+                                <h3>Learning Streak</h3>
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="streak-display">
+                                <div class="streak-number" id="streakDays">0</div>
+                                <div class="streak-label">Day Streak</div>
+                            </div>
+                            <div class="streak-calendar" id="streakCalendar">
+                                <!-- Calendar dots will be generated here -->
+                            </div>
+                        </div>
+
+                        <div class="overview-card">
+                            <div class="card-header">
+                                <h3>This Week</h3>
+                                <i class="fas fa-calendar-week"></i>
+                            </div>
+                            <div class="week-stats">
+                                <div class="week-item">
+                                    <i class="fas fa-video"></i>
+                                    <span id="weekLessons">0 Classes Attended</span>
+                                </div>
+                                <div class="week-item">
+                                    <i class="fas fa-tasks"></i>
+                                    <span id="weekExercises">0 Exercises Completed</span>
+                                </div>
+                                <div class="week-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span id="weekTime">0 Hours Studied</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overview-card">
+                            <div class="card-header">
+                                <h3>Achievements</h3>
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="achievements-list" id="achievementsList">
+                                <!-- Achievements will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Course Progress Details -->
+                <section class="course-progress-section">
+                    <h2>Course Progress</h2>
+                    <div class="courses-progress" id="coursesProgress">
+                        <!-- Course progress cards will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Recent Activity -->
+                <section class="recent-activity-section">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-timeline" id="activityTimeline">
+                        <!-- Activity items will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Exercise Performance -->
+                <section class="exercise-performance-section">
+                    <h2>Exercise Performance</h2>
+                    <div class="performance-grid">
+                        <div class="performance-card">
+                            <div class="card-header">
+                                <h3>Average Score</h3>
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="score-display">
+                                <span class="score-value" id="averageScore">0%</span>
+                                <span class="score-trend" id="scoreTrend">
+                                    <i class="fas fa-arrow-up"></i> +0%
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="performance-card">
+                            <div class="card-header">
+                                <h3>Completion Rate</h3>
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="rate-display">
+                                <span class="rate-value" id="completionRate">0%</span>
+                                <div class="rate-bar">
+                                    <div class="rate-fill" id="rateFill"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="performance-card">
+                            <div class="card-header">
+                                <h3>Best Subject</h3>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="subject-display" id="bestSubject">
+                                <span class="subject-name">Grammar</span>
+                                <span class="subject-score">85%</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/progress.js"></script>
+    <script src="assets/js/notifications.js"></script>
+    <script src="assets/js/course-search.js"></script>
+    <script src="assets/js/pwa.js"></script>
+</body>
+</html>
